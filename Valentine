@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kibar 💖</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffc0cb, #ff9acb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container { text-align: center; color: #7a003c; }
+
+    h1 { font-size: 3rem; margin-bottom: 10px; }
+    h2 { font-size: 2.8rem; color: #ff007f; margin-top: 0; }
+
+    .sub { margin: 15px 0 30px; }
+
+    .buttons { position: relative; height: 80px; }
+
+    button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    #yes { background: #ff007f; color: white; }
+    #no {
+      background: white;
+      color: #ff007f;
+      position: absolute;
+      left: 55%;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 0, 127, 0.4);
+      animation: float 6s infinite ease-in;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-600px); opacity: 0; }
+    }
+
+    .result { display: none; font-size: 2.5rem; color: #ff005d; }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>💖</h1>
+  <h1>Will you be my</h1>
+  <h2>Valentine?</h2>
+  <div class="sub">Choose wisely… 💕</div>
+
+  <div class="buttons">
+    <button id="yes">Yes! 💘</button>
+    <button id="no">No 😅</button>
+  </div>
+
+  <p style="font-size:0.8rem;">Hint: The "No" button is a bit shy 😉</p>
+</div>
+
+<div class="container result" id="result">
+  <h1>Yayyy 💖</h1>
+  <h2>You’re my Valentine 😍</h2>
+  <p>– kibar</p>
+</div>
+
+<script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+  const main = document.getElementById('main');
+  const result = document.getElementById('result');
+
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  yesBtn.addEventListener('click', () => {
+    main.style.display = 'none';
+    result.style.display = 'block';
+  });
+
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '0';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
